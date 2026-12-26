@@ -2,6 +2,7 @@ import fs from 'fs';
 import vm from 'vm';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { PAGE_LOCALES, buildLocalePage } from './build-locale-pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -20,7 +21,7 @@ function loadScripts(ctx, files) {
 function createHomeContext(locale = 'en', consent = null) {
   const hreflangLinks = [
     { rel: 'alternate', hreflang: 'en', href: 'https://www.mustafabekirov.com/' },
-    { rel: 'alternate', hreflang: 'cs', href: 'https://www.mustafabekirov.com/?lang=cs' },
+    { rel: 'alternate', hreflang: 'cs', href: 'https://www.mustafabekirov.com/cs' },
     { rel: 'alternate', hreflang: 'x-default', href: 'https://www.mustafabekirov.com/' }
   ];
   const metas = new Map([
@@ -65,15 +66,15 @@ function createHomeContext(locale = 'en', consent = null) {
         if (sel === '[data-lang-switch]') return [];
         if (sel === '[data-consent]') return [];
         if (sel === 'link[rel="alternate"][hreflang]') {
-          return hreflangLinks.map((link) => ({
-            hreflang: link.hreflang,
-            parentNode: {
+          return hreflangLinks.map((link) => {
+            link.parentNode = {
               removeChild(el) {
                 const idx = hreflangLinks.indexOf(el);
                 if (idx >= 0) hreflangLinks.splice(idx, 1);
               }
-            }
-          }));
+            };
+            return link;
+          });
         }
         return [];
       },
@@ -212,6 +213,35 @@ for (const legal of ['privacy.html', 'terms.html']) {
   else issue('Medium', `Legal page injected ${hreflangLinks.length} hreflang links`);
 }
 
+// Runtime: legal pages load the requested locale
+{
+  const { ctx } = createLegalContext();
+  ctx.location.search = '?lang=uk';
+  vm.createContext(ctx);
+  loadScripts(ctx, ['assets/locales/en.js', 'assets/js/i18n.js']);
+  await ctx.window.I18n.init();
+  const locale = ctx.window.I18n.getLocale();
+  if (locale === 'uk') pass('Legal page loads the requested locale');
+  else issue('Critical', `Legal page fell back to ${locale}, expected uk`);
+}
+
+// Localized pages: /cs etc. are translated in the HTML and resolve at runtime
+for (const locale of PAGE_LOCALES) {
+  const html = buildLocalePage(locale);
+  const { ctx, canonical } = createHomeContext('en');
+  ctx.location.pathname = `/${locale}`;
+  vm.createContext(ctx);
+  loadScripts(ctx, ['assets/locales/en.js', 'assets/js/i18n.js']);
+  await ctx.window.I18n.init();
+  const url = `https://www.mustafabekirov.com/${locale}`;
+  const ok = html.includes(`<html lang="${locale}">`)
+    && html.includes(`rel="canonical" href="${url}"`)
+    && ctx.window.I18n.getLocale() === locale
+    && canonical.href === url;
+  if (ok) pass(`/${locale} is translated and canonical`);
+  else issue('Critical', `/${locale} is broken: locale ${ctx.window.I18n.getLocale()}, canonical ${canonical.href}`);
+}
+
 // Analytics without GA ID
 {
   const { ctx } = createHomeContext('en', null);
@@ -238,9 +268,10 @@ for (const legal of ['privacy.html', 'terms.html']) {
 // Duplicate pageview guard with mocked GA ID
 {
   const { ctx } = createHomeContext('en', 'granted');
-  ctx.window.__SITE_CONFIG = { gaMeasurementId: 'G-TEST123' };
   vm.createContext(ctx);
-  loadScripts(ctx, ['assets/js/config.js', 'assets/js/analytics.js', 'assets/js/consent.js']);
+  loadScripts(ctx, ['assets/js/config.js']);
+  ctx.window.__SITE_CONFIG.gaMeasurementId = 'G-TEST123';
+  loadScripts(ctx, ['assets/js/analytics.js', 'assets/js/consent.js']);
   ctx.document.querySelectorAll = (sel) => {
     if (sel === '[data-consent]') return [];
     if (sel === '#consent-banner') return { hidden: true };
@@ -253,6 +284,36 @@ for (const legal of ['privacy.html', 'terms.html']) {
   const pageViews = ctx.dataLayer.filter((entry) => entry[0] === 'event' && entry[1] === 'page_view');
   if (pageViews.length === 1) pass('Duplicate page_view suppressed for same path');
   else issue('Medium', `Expected 1 page_view event, got ${pageViews.length}`);
+}
+
+// Locales: same keys everywhere, lists as long as data.js, card images present
+{
+  const readLocale = (l) => JSON.parse(fs.readFileSync(path.join(root, `assets/locales/${l}.json`), 'utf8'));
+  const flatten = (value, prefix = '') => (value && typeof value === 'object'
+    ? Object.entries(value).flatMap(([k, v]) => flatten(v, prefix ? `${prefix}.${k}` : k))
+    : [prefix]);
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  loadScripts(ctx, ['assets/js/data.js', 'assets/locales/en.js']);
+  const site = ctx.window.SITE_DATA;
+  const en = readLocale('en');
+  const enKeys = flatten(en).sort().join();
+
+  if (JSON.stringify(ctx.window.__LOCALE_FALLBACK) === JSON.stringify(en)) pass('en.js matches en.json');
+  else issue('Critical', 'en.js and en.json differ');
+
+  for (const l of ['en', 'cs', 'es', 'uk', 'sk']) {
+    const messages = readLocale(l);
+    if (flatten(messages).sort().join() !== enKeys) issue('Critical', `${l}.json keys differ from en.json`);
+    else if (messages.writing.items.length !== site.articles.length) issue('Critical', `${l}.json articles do not match data.js`);
+    else if (messages.projects.items.length !== site.projects.length) issue('Critical', `${l}.json projects do not match data.js`);
+    else pass(`${l}.json is complete and matches data.js`);
+  }
+
+  const missing = [...site.projects, ...site.articles, { image: site.heroProfile.avatar }]
+    .filter((item) => !fs.existsSync(path.join(root, item.image)));
+  if (missing.length) issue('Critical', `Missing images: ${missing.map((item) => item.image).join(', ')}`);
+  else pass('All card images exist');
 }
 
 console.log('\n=== QA AUDIT SUMMARY ===');
