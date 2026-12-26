@@ -1,0 +1,7 @@
+.DS_Store
+
+# Built by scripts/build-locale-pages.mjs during deploy
+/cs.html
+/es.html
+/uk.html
+/sk.html
