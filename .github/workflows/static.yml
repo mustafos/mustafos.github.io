@@ -83,6 +83,9 @@ jobs:
           fi
           echo "Verified GA measurement ID present in config.js."
 
+      - name: Build localized pages
+        run: node scripts/build-locale-pages.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

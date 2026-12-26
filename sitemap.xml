@@ -4,12 +4,56 @@
     <url>
         <loc>https://www.mustafabekirov.com/</loc>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.mustafabekirov.com/"/>
-        <xhtml:link rel="alternate" hreflang="cs" href="https://www.mustafabekirov.com/?lang=cs"/>
-        <xhtml:link rel="alternate" hreflang="es" href="https://www.mustafabekirov.com/?lang=es"/>
-        <xhtml:link rel="alternate" hreflang="uk" href="https://www.mustafabekirov.com/?lang=uk"/>
-        <xhtml:link rel="alternate" hreflang="sk" href="https://www.mustafabekirov.com/?lang=sk"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://www.mustafabekirov.com/cs"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://www.mustafabekirov.com/es"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://www.mustafabekirov.com/uk"/>
+        <xhtml:link rel="alternate" hreflang="sk" href="https://www.mustafabekirov.com/sk"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mustafabekirov.com/"/>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://www.mustafabekirov.com/cs</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.mustafabekirov.com/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://www.mustafabekirov.com/cs"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://www.mustafabekirov.com/es"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://www.mustafabekirov.com/uk"/>
+        <xhtml:link rel="alternate" hreflang="sk" href="https://www.mustafabekirov.com/sk"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mustafabekirov.com/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.mustafabekirov.com/es</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.mustafabekirov.com/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://www.mustafabekirov.com/cs"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://www.mustafabekirov.com/es"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://www.mustafabekirov.com/uk"/>
+        <xhtml:link rel="alternate" hreflang="sk" href="https://www.mustafabekirov.com/sk"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mustafabekirov.com/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.mustafabekirov.com/uk</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.mustafabekirov.com/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://www.mustafabekirov.com/cs"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://www.mustafabekirov.com/es"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://www.mustafabekirov.com/uk"/>
+        <xhtml:link rel="alternate" hreflang="sk" href="https://www.mustafabekirov.com/sk"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mustafabekirov.com/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.mustafabekirov.com/sk</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.mustafabekirov.com/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://www.mustafabekirov.com/cs"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://www.mustafabekirov.com/es"/>
+        <xhtml:link rel="alternate" hreflang="uk" href="https://www.mustafabekirov.com/uk"/>
+        <xhtml:link rel="alternate" hreflang="sk" href="https://www.mustafabekirov.com/sk"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mustafabekirov.com/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
 </urlset>

@@ -35,8 +35,9 @@
         <div class="wrap">
             <div class="legal-header">
                 <h1 data-i18n="legal.termsTitle">Terms of Use</h1>
+                <p class="legal-note" data-legal-note data-i18n="legal.englishOnly" hidden>This document is available in English only.</p>
             </div>
-            <div class="legal-content">
+            <div class="legal-content" lang="en">
                 <h2>Interpretation and Definitions</h2>
                 <h3>Interpretation</h3>
                 <p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
@@ -57,7 +58,7 @@
                 <p>Your access to and use of the Service is conditioned on Your acceptance of and compliance with these Terms and Conditions. These Terms and Conditions apply to all visitors, users and others who access or use the Service.</p>
                 <p>By accessing or using the Service You agree to be bound by these Terms and Conditions. If You disagree with any part of these Terms and Conditions then You may not access the Service.</p>
                 <p>You represent that you are over the age of 18. The Company does not permit those under 18 to use the Service.</p>
-                <p>Your access to and use of the Service is also conditioned on Your acceptance of and compliance with the Privacy Policy of the Company. Please read Our <a href="privacy.html">Privacy Policy</a> carefully before using Our Service.</p>
+                <p>Your access to and use of the Service is also conditioned on Your acceptance of and compliance with the Privacy Policy of the Company. Please read Our <a href="privacy.html" data-legal-link="privacy.html">Privacy Policy</a> carefully before using Our Service.</p>
 
                 <h2>Links to Other Websites</h2>
                 <p>Our Service may contain links to third-party web sites or services that are not owned or controlled by the Company.</p>
@@ -103,22 +104,21 @@
                     <li>By email: <a href="mailto:mustafa.bekirov.tech@gmail.com">mustafa.bekirov.tech@gmail.com</a></li>
                     <li>By visiting this page on our website: <a href="https://www.mustafabekirov.com/#contact">https://www.mustafabekirov.com/#contact</a></li>
                 </ul>
-
-                <div class="legal-back">
-                    <a href="index.html" class="btn btn--ghost" data-i18n="common.backHome">Back to home</a>
-                </div>
+            </div>
+            <div class="legal-back">
+                <a href="index.html" class="btn btn--ghost" data-i18n="common.backHome">Back to home</a>
             </div>
         </div>
     </main>
 
-    <aside class="consent-banner" id="consent-banner" hidden aria-live="polite" aria-label="Cookie consent">
+    <aside class="consent-banner" id="consent-banner" hidden aria-live="polite" data-i18n-attr="aria-label:consent.label" aria-label="Cookie consent">
         <div class="wrap consent-banner__inner">
             <p class="consent-banner__text" data-i18n="consent.message">This site uses privacy-friendly analytics to understand traffic and improve the portfolio experience. You can accept or decline analytics cookies.</p>
             <div class="consent-banner__actions">
                 <button type="button" class="btn btn--ghost btn--sm" data-consent="reject" data-i18n="consent.reject">Decline</button>
                 <button type="button" class="btn btn--primary btn--sm" data-consent="accept" data-i18n="consent.accept">Accept analytics</button>
             </div>
-            <a href="privacy.html" class="consent-banner__link" data-i18n="consent.privacy">Privacy Policy</a>
+            <a href="privacy.html" class="consent-banner__link" data-legal-link="privacy.html" data-i18n="consent.privacy">Privacy Policy</a>
         </div>
     </aside>
 

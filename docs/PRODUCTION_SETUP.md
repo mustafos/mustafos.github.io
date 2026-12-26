@@ -38,6 +38,7 @@ Local testing: copy `assets/js/config.example.js` values into `assets/js/config.
 - Multilingual UI (`en`, `cs`, `es`, `uk`, `sk`) with locale switcher
 - Locale-aware title, description, canonical, Open Graph, Twitter, hreflang
 - Static + dynamic hreflang alternates
+- Localized home pages at `/cs`, `/es`, `/uk`, `/sk`, built from `index.html` by `scripts/build-locale-pages.mjs` during deploy (old `?lang=` links still work)
 - `robots.txt` and `sitemap.xml`
 - Person + WebSite JSON-LD
 - Consent banner with localStorage persistence
