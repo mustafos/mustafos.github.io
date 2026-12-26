@@ -98,8 +98,8 @@
                 var action = button.getAttribute('data-consent');
                 var value = action === 'accept' ? 'granted' : 'denied';
 
-                if (!writeConsent(value)) return;
-
+                // Honour the choice for this visit even if storage is blocked.
+                writeConsent(value);
                 applyConsent(value);
                 if (value === 'granted' && window.Analytics) {
                     window.Analytics.trackPageView();

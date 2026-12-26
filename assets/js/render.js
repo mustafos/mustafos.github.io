@@ -87,20 +87,23 @@
             var slideTitle = isProfile ? profile.title : safe(slide.label || slide.title);
             var slideText = isProfile ? profile.text : safe(slide.text);
 
-            slidesRoot.appendChild(el('article', 'iphone__slide' + (i === 0 ? ' is-active' : ''), ''
+            var slideEl = el('article', 'iphone__slide' + (i === 0 ? ' is-active' : ''), ''
                 + iconHtml
                 + metaHtml
                 + '<h3 class="iphone__slide-title">' + slideTitle + '</h3>'
                 + '<p class="iphone__slide-text">' + slideText + '</p>'
                 + (isProfile ? tags : '')
                 + '<div class="iphone__slide-progress" aria-hidden="true"><span></span></div>'
-            ));
+            );
+            slideEl.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+            slidesRoot.appendChild(slideEl);
 
             dotsRoot.appendChild(el('button', 'iphone__dot' + (i === 0 ? ' is-active' : ''), ''));
         });
 
         dotsRoot.querySelectorAll('.iphone__dot').forEach(function (dot) {
             dot.type = 'button';
+            dot.tabIndex = -1;
             dot.setAttribute('aria-label', t('common.showSlide'));
         });
 

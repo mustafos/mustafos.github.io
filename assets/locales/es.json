@@ -15,6 +15,7 @@
     "sk": "Slovenčina"
   },
   "consent": {
+    "label": "Consentimiento de cookies",
     "message": "Este sitio usa analítica respetuosa con la privacidad para entender el tráfico y mejorar la experiencia del portfolio. Puedes aceptar o rechazar las cookies analíticas.",
     "accept": "Aceptar analítica",
     "reject": "Rechazar",
@@ -216,6 +217,21 @@
     "heading": "Artículos sobre desarrollo iOS",
     "items": [
       {
+        "category": "Arquitectura",
+        "desc": "Cómo una única base de código dio lugar a 15 apps de marca blanca: configuración por tenant, límites estrictos entre módulos y proyectos de Xcode generados con Tuist.",
+        "alt": "Portada del artículo How We Scaled One iOS Codebase to 15 White-Label Apps with Tuist"
+      },
+      {
+        "category": "Expresiones regulares",
+        "desc": "Qué revela un estudio con 279 desarrolladores sobre las expresiones regulares y cómo mantenerlas legibles, probadas y a salvo de ReDoS en Swift.",
+        "alt": "Portada del artículo Regexes Are Hard"
+      },
+      {
+        "category": "Modularidad",
+        "desc": "Cuándo compensa dividir una app iOS en módulos, cuándo es sobreingeniería y por qué los límites deben seguir las capacidades del producto y no las capas.",
+        "alt": "Portada del artículo Modular Architecture in iOS"
+      },
+      {
         "category": "Seguridad",
         "desc": "Una guía para construir apps iOS más seguras con patrones modernos de seguridad en Swift y prácticas orientadas a producción.",
         "alt": "Portada del artículo Security in Swift"
@@ -256,6 +272,7 @@
     "note": "Abierto a contratos remotos, equipos de producto y colaboraciones seleccionadas a largo plazo."
   },
   "footer": {
+    "email": "Correo electrónico",
     "role": "Desarrollador iOS e Ingeniero de Producto Móvil",
     "terms": "Términos de uso",
     "privacy": "Política de privacidad",
@@ -263,6 +280,7 @@
   },
   "legal": {
     "privacyTitle": "Política de privacidad",
-    "termsTitle": "Términos de uso"
+    "termsTitle": "Términos de uso",
+    "englishOnly": "Este documento solo está disponible en inglés."
   }
 }

@@ -15,6 +15,7 @@
     "sk": "Slovenčina"
   },
   "consent": {
+    "label": "Súhlas s cookies",
     "message": "Táto stránka používa šetrnú analytiku na pochopenie návštevnosti a zlepšenie portfólia. Analytické cookies môžete prijať alebo odmietnuť.",
     "accept": "Prijať analytiku",
     "reject": "Odmietnuť",
@@ -118,7 +119,7 @@
         "alt": "Snímka obrazovky aplikácie Sevensix"
       },
       {
-        "desc": "iOS nástroj na plánovanie pôdorysov, ktorý slúži na vytváranie, úpravu a vizualizáciu interiérových dispozícií v 2D aj v reálnom 3D.",
+        "desc": "iOS nástroj na plánovanie pôdorysov, ktorý slúži na vytváranie, úpravu a vizualizáciu interiérových dispozícií v 2D aj v 3D v reálnom čase.",
         "scope": "Editor 2D dispozícií, kresba v Canvase, 3D vykresľovanie",
         "alt": "Snímka obrazovky aplikácie Floor Planner"
       },
@@ -216,6 +217,21 @@
     "heading": "Písanie o vývoji pre iOS",
     "items": [
       {
+        "category": "Architektúra",
+        "desc": "Ako z jednej spoločnej codebase vzniklo 15 white-label aplikácií — konfigurácia tenantov, jasné hranice modulov a Xcode projekty generované pomocou Tuistu.",
+        "alt": "Titulný obrázok článku How We Scaled One iOS Codebase to 15 White-Label Apps with Tuist"
+      },
+      {
+        "category": "Regulárne výrazy",
+        "desc": "Čo o regulárnych výrazoch prezradila štúdia medzi 279 vývojármi — a ako ich vo Swifte udržať čitateľné, otestované a odolné voči ReDoS.",
+        "alt": "Titulný obrázok článku Regexes Are Hard"
+      },
+      {
+        "category": "Modularita",
+        "desc": "Kedy sa rozdelenie iOS aplikácie na moduly oplatí, kedy ide o zbytočne zložité riešenie a prečo majú hranice sledovať funkčné oblasti, nie vrstvy.",
+        "alt": "Titulný obrázok článku Modular Architecture in iOS"
+      },
+      {
         "category": "Bezpečnosť",
         "desc": "Návod na tvorbu bezpečnejších iOS aplikácií s modernými bezpečnostnými vzormi vo Swifte a postupmi zameranými na produkčné nasadenie.",
         "alt": "Titulný obrázok článku Security in Swift"
@@ -256,6 +272,7 @@
     "note": "Otvorený vzdialeným spoluprácam na zmluvu, produktovým tímom a vybraným dlhodobým projektom."
   },
   "footer": {
+    "email": "E-mail",
     "role": "iOS vývojár a mobilný produktový inžinier",
     "terms": "Podmienky používania",
     "privacy": "Zásady ochrany osobných údajov",
@@ -263,6 +280,7 @@
   },
   "legal": {
     "privacyTitle": "Zásady ochrany osobných údajov",
-    "termsTitle": "Podmienky používania"
+    "termsTitle": "Podmienky používania",
+    "englishOnly": "Tento dokument je k dispozícii iba v angličtine."
   }
 }

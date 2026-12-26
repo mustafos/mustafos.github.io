@@ -66,20 +66,26 @@
         return DEFAULT_LOCALE;
     }
 
-    function localeUrl(locale) {
-        var hash = window.location.hash || '';
-        if (locale === DEFAULT_LOCALE) {
-            return SITE_URL + '/' + hash;
-        }
-        return SITE_URL + '/?lang=' + locale + hash;
+    function homePath(locale) {
+        return locale === DEFAULT_LOCALE ? '/' : '/' + locale;
     }
 
-    function getLocaleBasePath() {
-        var path = window.location.pathname || '/';
-        if (path.indexOf('/assets/') !== -1 || path.slice(-4) === '.html') {
-            return path.replace(/[^/]+$/, '');
+    function localeUrl(locale) {
+        return SITE_URL + homePath(locale);
+    }
+
+    // Home page: the locale is the path (/cs). Legal pages keep ?lang=cs.
+    function syncUrl(locale) {
+        var params = new URLSearchParams(window.location.search);
+        var path = window.location.pathname;
+        params.delete('lang');
+        if (!isLegalPage()) {
+            path = homePath(locale);
+        } else if (locale !== DEFAULT_LOCALE) {
+            params.set('lang', locale);
         }
-        return path.endsWith('/') ? path : path + '/';
+        var query = params.toString();
+        window.history.replaceState({ locale: locale }, '', path + (query ? '?' + query : '') + window.location.hash);
     }
 
     function loadLocale(locale) {
@@ -95,7 +101,7 @@
             return Promise.resolve(DEFAULT_LOCALE);
         }
 
-        return fetch(getLocaleBasePath() + 'assets/locales/' + locale + '.json')
+        return fetch('/assets/locales/' + locale + '.json')
             .then(function (res) {
                 if (!res.ok) throw new Error('Locale not found: ' + locale);
                 return res.json();
@@ -154,7 +160,7 @@
         var description = meta.description || t('meta.description') || '';
         var ogTitle = meta.ogTitle || title;
         var ogDescription = meta.ogDescription || description;
-        var canonical = currentLocale === DEFAULT_LOCALE ? SITE_URL + '/' : localeUrl(currentLocale);
+        var canonical = localeUrl(currentLocale);
 
         document.documentElement.lang = meta.lang || currentLocale;
         document.title = title;
@@ -406,16 +412,7 @@
                     try { localStorage.setItem(STORAGE_KEY, resolvedLocale); } catch (e) { /* ignore */ }
                 }
 
-                var params = new URLSearchParams(window.location.search);
-                if (resolvedLocale === DEFAULT_LOCALE) {
-                    params.delete('lang');
-                } else {
-                    params.set('lang', resolvedLocale);
-                }
-                var query = params.toString();
-                var nextUrl = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
-                window.history.replaceState({ locale: resolvedLocale }, '', nextUrl);
-
+                syncUrl(resolvedLocale);
                 applyLocale(resolvedLocale);
                 return resolvedLocale;
             });
@@ -438,7 +435,10 @@
         bindLanguageSwitcher();
         syncLanguageSwitcher();
 
-        initPromise = loadLocale(currentLocale).then(function (resolvedLocale) {
+        var requestedLocale = currentLocale;
+        initPromise = loadLocale(requestedLocale).then(function (resolvedLocale) {
+            // Keep the address as is if the translation failed to load.
+            if (resolvedLocale === requestedLocale) syncUrl(resolvedLocale);
             applyLocale(resolvedLocale);
             ready = true;
             readyQueue.forEach(function (fn) { fn(); });
@@ -459,6 +459,7 @@
         init: init,
         t: t,
         setLocale: setLocale,
+        homePath: homePath,
         getLocale: function () { return currentLocale; },
         whenReady: whenReady,
         getSiteData: function () { return window.SITE_DATA_LOCALIZED || mergeSiteData(); },

@@ -530,10 +530,6 @@ ul { list-style: none; }
     border: 0;
 }
 
-@media (max-width: 959px) {
-    .header__actions .btn--ghost { display: none; }
-}
-
 .header__actions .btn--ghost { display: none; }
 
 @media (min-width: 960px) {
@@ -567,6 +563,9 @@ ul { list-style: none; }
     display: flex;
     justify-content: space-between;
 }
+
+/* Legal pages have no mobile drawer, so Back stays visible at every width */
+.header__inner--legal .btn--ghost { display: inline-flex; }
 
 /* --- Mobile drawer --- */
 .mobile-drawer {
@@ -1162,6 +1161,8 @@ ul { list-style: none; }
     height: 100%;
 }
 
+.panel--article .text-link { padding-top: var(--s-5); }
+
 .panel__icon {
     display: inline-flex;
     align-items: center;
@@ -1456,6 +1457,12 @@ ul { list-style: none; }
     font-size: var(--text-xl);
     font-weight: 600;
     letter-spacing: -0.03em;
+}
+
+.legal-note {
+    margin-top: var(--s-4);
+    font-size: var(--text-sm);
+    color: var(--fg-secondary);
 }
 
 .legal-content { max-width: 680px; }

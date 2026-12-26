@@ -152,40 +152,16 @@
     revealEls.forEach(observeReveal);
     window.__observeReveal = observeReveal;
 
-    function boot() {
-        if (typeof window.renderSiteSections === 'function') {
-            window.renderSiteSections();
-            document.querySelectorAll('.reveal').forEach(function (el) {
-                if (!el.classList.contains('is-visible')) {
-                    observeReveal(el);
-                }
-            });
-        }
-    }
-
     if (document.body && document.body.getAttribute('data-legal-title')) {
         initLegalPage();
     } else if (window.I18n) {
-        window.I18n.init().then(function () {
-            boot();
-            if (window.Analytics) {
-                window.Analytics.trackPageView();
-            }
-        });
+        // I18n renders the sections itself before it dispatches localechange.
         document.addEventListener('localechange', function () {
-            if (typeof window.renderSiteSections === 'function') {
-                window.renderSiteSections();
-            }
-            if (window.Analytics) {
-                window.Analytics.trackPageView();
-            }
-            mobileLinks.forEach(function (link) {
-                link.removeEventListener('click', closeDrawer);
-                link.addEventListener('click', closeDrawer);
-            });
+            if (window.Analytics) window.Analytics.trackPageView();
         });
-    } else {
-        boot();
+        window.I18n.init();
+    } else if (typeof window.renderSiteSections === 'function') {
+        window.renderSiteSections();
     }
 })();
 
@@ -193,8 +169,7 @@ function goBack() {
     if (window.history.length > 1) {
         window.history.back();
     } else {
-        var locale = window.I18n ? window.I18n.getLocale() : 'en';
-        window.location.href = locale === 'en' ? 'index.html' : 'index.html?lang=' + locale;
+        window.location.href = window.I18n ? window.I18n.homePath(window.I18n.getLocale()) : '/';
     }
 }
 
@@ -206,12 +181,11 @@ function initLegalPage() {
             document.title = window.I18n.t(titleKey) + ' — Mustafa Bekirov';
         }
         var locale = window.I18n.getLocale();
-        var suffix = locale === 'en' ? '' : '?lang=' + locale;
         document.querySelectorAll('a[href="index.html"]').forEach(function (link) {
-            link.setAttribute('href', 'index.html' + suffix);
+            link.setAttribute('href', window.I18n.homePath(locale));
         });
-        var yearEl = document.getElementById('year');
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        var note = document.querySelector('[data-legal-note]');
+        if (note) note.hidden = locale === 'en';
         if (window.Analytics) {
             window.Analytics.trackPageView();
         }

@@ -15,6 +15,7 @@
     "sk": "Slovenčina"
   },
   "consent": {
+    "label": "Cookie consent",
     "message": "This site uses privacy-friendly analytics to understand traffic and improve the portfolio experience. You can accept or decline analytics cookies.",
     "accept": "Accept analytics",
     "reject": "Decline",
@@ -216,6 +217,21 @@
     "heading": "Writing about iOS development",
     "items": [
       {
+        "category": "Architecture",
+        "desc": "How one shared codebase grew into 15 white-label apps — tenant configuration, strict module boundaries, and Xcode projects generated with Tuist.",
+        "alt": "How We Scaled One iOS Codebase to 15 White-Label Apps with Tuist article cover"
+      },
+      {
+        "category": "Regular Expressions",
+        "desc": "What a study of 279 developers reveals about regexes — and how to keep them readable, tested, and safe from ReDoS in Swift.",
+        "alt": "Regexes Are Hard article cover"
+      },
+      {
+        "category": "Modularity",
+        "desc": "When splitting an iOS app into modules pays off, when it is over-engineering, and why boundaries should follow capabilities, not layers.",
+        "alt": "Modular Architecture in iOS article cover"
+      },
+      {
         "category": "Security",
         "desc": "A guide to building safer iOS apps with modern Swift security patterns and production-minded practices.",
         "alt": "Security in Swift article cover"
@@ -256,6 +272,7 @@
     "note": "Open to remote contracts, product teams, and selected long-term engagements."
   },
   "footer": {
+    "email": "Email",
     "role": "iOS Developer & Mobile Product Engineer",
     "terms": "Terms of Use",
     "privacy": "Privacy Policy",
@@ -263,6 +280,7 @@
   },
   "legal": {
     "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms of Use"
+    "termsTitle": "Terms of Use",
+    "englishOnly": "This document is available in English only."
   }
 }

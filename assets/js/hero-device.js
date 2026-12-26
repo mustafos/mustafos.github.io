@@ -1,8 +1,6 @@
 (function () {
     'use strict';
 
-    var BRAND_MARK = '<svg class="iphone__brand-mark" width="40" height="40" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 24V4h3.8l5.2 12.4L20.2 4H24v20h-4.2V11.6L14.4 24h-0.8L8.2 11.6V24H6z" fill="currentColor"/></svg>';
-
     var currentIndex = 0;
     var timer = null;
     var interval = 5000;
@@ -47,6 +45,7 @@
 
         slides.forEach(function (slide, i) {
             slide.classList.toggle('is-active', i === index);
+            slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
         });
 
         chips.forEach(function (chip, i) {
@@ -75,15 +74,7 @@
 
         chip.addEventListener('mouseenter', function () {
             if (reducedMotion) return;
-            paused = true;
-            clearTimer();
             goTo(slideIndex);
-        });
-
-        chip.addEventListener('mouseleave', function () {
-            if (reducedMotion) return;
-            paused = false;
-            startTimer();
         });
 
         chip.addEventListener('focus', function () {
@@ -129,6 +120,4 @@
         goTo(0);
         startTimer();
     };
-
-    window.heroBrandMark = BRAND_MARK;
 })();

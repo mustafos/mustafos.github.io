@@ -15,6 +15,7 @@
     "sk": "Slovenčina"
   },
   "consent": {
+    "label": "Souhlas s cookies",
     "message": "Tento web používá šetrnou analytiku k pochopení návštěvnosti a zlepšení portfolia. Analytické cookies můžete přijmout nebo odmítnout.",
     "accept": "Přijmout analytiku",
     "reject": "Odmítnout",
@@ -118,7 +119,7 @@
         "alt": "Snímek obrazovky aplikace Sevensix"
       },
       {
-        "desc": "iOS nástroj pro plánování půdorysů, který slouží k vytváření, úpravám a vizualizaci interiérových dispozic ve 2D i v reálném 3D.",
+        "desc": "iOS nástroj pro plánování půdorysů, který slouží k vytváření, úpravám a vizualizaci interiérových dispozic ve 2D i ve 3D v reálném čase.",
         "scope": "Editor 2D dispozic, kreslení v Canvasu, 3D vykreslování",
         "alt": "Snímek obrazovky aplikace Floor Planner"
       },
@@ -216,6 +217,21 @@
     "heading": "Psaní o vývoji pro iOS",
     "items": [
       {
+        "category": "Architektura",
+        "desc": "Jak z jedné sdílené codebase vzniklo 15 white-label aplikací — konfigurace tenantů, jasné hranice modulů a Xcode projekty generované pomocí Tuistu.",
+        "alt": "Titulní obrázek článku How We Scaled One iOS Codebase to 15 White-Label Apps with Tuist"
+      },
+      {
+        "category": "Regulární výrazy",
+        "desc": "Co o regulárních výrazech prozradila studie mezi 279 vývojáři — a jak je ve Swiftu udržet čitelné, otestované a odolné vůči ReDoS.",
+        "alt": "Titulní obrázek článku Regexes Are Hard"
+      },
+      {
+        "category": "Modularita",
+        "desc": "Kdy se rozdělení iOS aplikace na moduly vyplatí, kdy jde o zbytečně složité řešení a proč mají hranice sledovat funkční oblasti, ne vrstvy.",
+        "alt": "Titulní obrázek článku Modular Architecture in iOS"
+      },
+      {
         "category": "Bezpečnost",
         "desc": "Průvodce tvorbou bezpečnějších iOS aplikací s moderními bezpečnostními vzory ve Swiftu a postupy zaměřenými na produkční nasazení.",
         "alt": "Titulní obrázek článku Security in Swift"
@@ -241,7 +257,7 @@
         "alt": "Titulní obrázek článku Generics in Swift"
       },
       {
-        "category": "Konkurence",
+        "category": "Souběžnost",
         "desc": "Použití async/await v iOS aplikacích pro čistší asynchronní kód a předvídatelnější chod programu.",
         "alt": "Titulní obrázek článku Swift Concurrency"
       }
@@ -256,6 +272,7 @@
     "note": "Otevřený vzdáleným spolupracím na smlouvu, produktovým týmům a vybraným dlouhodobým projektům."
   },
   "footer": {
+    "email": "E-mail",
     "role": "iOS vývojář a mobilní produktový inženýr",
     "terms": "Podmínky užívání",
     "privacy": "Zásady ochrany osobních údajů",
@@ -263,6 +280,7 @@
   },
   "legal": {
     "privacyTitle": "Zásady ochrany osobních údajů",
-    "termsTitle": "Podmínky užívání"
+    "termsTitle": "Podmínky užívání",
+    "englishOnly": "Tento dokument je k dispozici pouze v angličtině."
   }
 }
